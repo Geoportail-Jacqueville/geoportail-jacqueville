@@ -670,12 +670,10 @@
                             </svg>
                         </button>
                         <iframe
-                            src="https://experience.arcgis.com/experience/2507e6f394ed4eabaa0cb5cdcc27b5cb"
-                            allow="geolocation"
-                            allowfullscreen
-                            loading="lazy"
-                            title="Carte interactive des sites touristiques de Jacqueville">
-                        </iframe>
+							data-src="https://experience.arcgis.com/experience/2507e6f394ed4eabaa0cb5cdcc27b5cb"
+							allow="geolocation; fullscreen"
+							allowfullscreen
+							title="Carte interactive des sites touristiques de Jacqueville"></iframe>
                     </div>
                 </div>
             </div>
@@ -751,7 +749,11 @@
         <!-- IFRAME -->
         <div class="iframe-container">
             <div class="iframe-card">
-                <iframe src="https://experience.arcgis.com/experience/36298f4ddf034bffa5bf1ba40ca7080d" allowfullscreen loading="lazy" title="Carte comparative occupation du sol"></iframe>
+                <iframe
+					data-src="https://experience.arcgis.com/experience/36298f4ddf034bffa5bf1ba40ca7080d"
+					allow="geolocation; fullscreen"
+					allowfullscreen
+					title="Carte comparative occupation du sol"></iframe>
             </div>
         </div>
 
@@ -916,6 +918,36 @@
             });
         })();
     </script>
+	
+	<script>
+	(function () {
+		const frames = document.querySelectorAll('iframe[data-src]');
+
+		function load(f) {
+			if (f.getAttribute('src') !== f.dataset.src) {
+				f.src = f.dataset.src;
+			}
+		}
+		function unload(f) {
+			if (f.getAttribute('src') !== 'about:blank') {
+				f.src = 'about:blank';
+			}
+		}
+
+		if (!('IntersectionObserver' in window)) {
+			frames.forEach(load);
+			return;
+		}
+
+		const io = new IntersectionObserver((entries) => {
+			entries.forEach(({ target, isIntersecting }) => {
+				isIntersecting ? load(target) : unload(target);
+			});
+		}, { rootMargin: '800px 0px' });
+
+		frames.forEach(f => io.observe(f));
+	})();
+	</script>
 
     <script src="js/main.js"></script>
 </body>
